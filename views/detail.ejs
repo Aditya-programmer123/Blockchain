@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= coin.name %> — BlockChain</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="gradient-bg"></div>
+
+  <!-- ── Top Navigation ── -->
+  <nav class="top-nav">
+    <div class="nav-container">
+      <a class="logo-brand" href="/">
+        <span class="logo-cube">⬢</span>
+        <span class="brand-name">BlockChain</span>
+      </a>
+      <div class="nav-center">
+        <a class="nav-back" href="/">← Market</a>
+      </div>
+      <form class="nav-search" action="/search" method="POST">
+        <input type="text" name="symbol" placeholder="Search ticker…" autocomplete="off" spellcheck="false" />
+        <button type="submit">→</button>
+      </form>
+    </div>
+  </nav>
+
+  <main class="detail-container">
+
+    <!-- ── Coin Hero ── -->
+    <div class="coin-hero">
+      <div class="coin-hero-icon"><%= coin.icon %></div>
+      <div class="coin-hero-info">
+        <h1><%= coin.name %></h1>
+        <span class="coin-ticker"><%= coin.symbol %></span>
+      </div>
+    </div>
+
+    <!-- ── Price Display ── -->
+    <section class="price-section">
+      <div class="price-box">
+        <div class="price-label">Current Price</div>
+        <div class="price-large">
+          $<%= Number(ticker.last_trade_price).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 6 }) %>
+        </div>
+        <div class="price-change <%= (ticker.price_24h >= 0) ? 'positive' : 'negative' %>">
+          <%= ticker.price_24h >= 0 ? '▲' : '▼' %> <%= Math.abs(Number(ticker.price_24h || 0)).toFixed(4) %>% (24h)
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Statistics Grid ── -->
+    <section class="stats-section">
+      <h2>Market Data</h2>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-label">Symbol</div>
+          <div class="stat-value">
+            <%= coin.symbol %>
+          </div>
+        </div>
+
+        <div class="stat-item">
+          <div class="stat-label">Last Trade Price</div>
+          <div class="stat-value">
+            $<%= Number(ticker.last_trade_price).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 6 }) %>
+          </div>
+        </div>
+
+        <div class="stat-item">
+          <div class="stat-label">24H Change</div>
+          <div class="stat-value <%= (ticker.price_24h >= 0) ? 'positive' : 'negative' %>">
+            <%= ticker.price_24h >= 0 ? '▲' : '▼' %> <%= Math.abs(Number(ticker.price_24h || 0)).toFixed(4) %>%
+          </div>
+        </div>
+
+        <div class="stat-item">
+          <div class="stat-label">Currency Pair</div>
+          <div class="stat-value">
+            <%= coin.name %> / USD
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Raw Data ── -->
+    <section class="data-section">
+      <div class="data-header">
+        <h2>Response Data</h2>
+        <span class="data-endpoint">GET /tickers/<%= coin.symbol %></span>
+      </div>
+      <pre class="data-display"><%= JSON.stringify(ticker, null, 2) %></pre>
+      <div class="data-timestamp">
+        Last updated: <strong><%= new Date().toUTCString() %></strong>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p>BlockChain · Market Data Tracker</p>
+      <p class="tech-stack">Built with Node.js • Express • Axios</p>
+    </div>
+  </footer>
+
+</body>
+</html>

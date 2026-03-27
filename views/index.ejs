@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlockChain — Cryptocurrency Market</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Gradient Background -->
+  <div class="gradient-bg"></div>
+
+  <!-- ── Top Navigation ── -->
+  <nav class="top-nav">
+    <div class="nav-container">
+      <div class="logo-brand">
+        <span class="logo-cube">⬢</span>
+        <span class="brand-name">BlockChain</span>
+      </div>
+      <div class="nav-center">
+        <span class="nav-badge">MARKET</span>
+      </div>
+      <form class="nav-search" action="/search" method="POST">
+        <input
+          type="text"
+          name="symbol"
+          placeholder="Search ticker…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="submit">→</button>
+      </form>
+    </div>
+  </nav>
+
+  <!-- ── Hero Section ── -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-heading">
+        Live Crypto Market Tracker
+      </h1>
+      <p class="hero-description">Track real-time prices from Blockchain.com API. Fast, reliable, and always up-to-date.</p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <% if (error) { %>
+      <div class="alert-error">
+        <span class="alert-icon">⚠</span>
+        <span><%= error %></span>
+      </div>
+    <% } %>
+
+    <!-- ── Market Cards Grid ── -->
+    <div class="market-section">
+      <div class="section-header">
+        <h2>Top Cryptocurrencies</h2>
+        <span class="update-time">Live data</span>
+      </div>
+      
+      <div class="cards-grid">
+        <% coins.forEach(function(coin) { %>
+          <a class="market-card" href="/coin/<%= coin.symbol %>">
+            <div class="card-header">
+              <div class="card-icon"><%= coin.icon %></div>
+              <div class="card-title">
+                <h3><%= coin.name %></h3>
+                <p><%= coin.symbol %></p>
+              </div>
+            </div>
+            
+            <div class="card-body">
+              <% if (coin.price !== null) { %>
+                <div class="price-display">
+                  <span class="price">$<%= Number(coin.price).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></span>
+                  <span class="change <%= (coin.change >= 0) ? 'positive' : 'negative' %>">
+                    <%= coin.change >= 0 ? '▲' : '▼' %> <%= Math.abs(Number(coin.change)).toFixed(2) %>%
+                  </span>
+                </div>
+              <% } else { %>
+                <div class="price-display">
+                  <span class="price na">N/A</span>
+                </div>
+              <% } %>
+            </div>
+            
+            <div class="card-footer">
+              <span class="view-label">View Details</span>
+              <span class="arrow">→</span>
+            </div>
+          </a>
+        <% }); %>
+      </div>
+    </div>
+
+    <!-- ── Data Source Info ── -->
+    <section class="info-section">
+      <div class="info-box">
+        <div class="info-header">
+          <span class="info-tag">DATA SOURCE</span>
+          <span class="info-title">Blockchain.com API</span>
+        </div>
+        <p class="info-text">Powered by Blockchain.com Exchange REST API v3</p>
+        <a class="info-link" href="https://api.blockchain.com/v3/#/unauthenticated/getTickerBySymbol" target="_blank" rel="noopener">
+          Read API Documentation →
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p>BlockChain · Market Data Tracker</p>
+      <p class="tech-stack">Built with Node.js • Express • Axios</p>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
